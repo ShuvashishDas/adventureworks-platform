@@ -52,7 +52,13 @@ Running the databases, API and web app arrives with tickets A2, A3, B1 and C1.
 - Branches: `feature/AWP-<n>-short-name` (for example `feature/AWP-11-mssql-docker`).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and name the ticket,
   for example `feat(api): add products endpoint (AWP-16)`.
-- `main` is protected: changes land through pull requests with green checks (from F5, AWP-9).
+- `main` is protected: changes land only through pull requests with green checks, squash-merged.
+  See [ADR-0003](docs/adr/0003-repo-governance.md).
+
+## Contributing
+
+This is a personal learning project and does not accept pull requests or issues. You are welcome to
+read, fork and learn from it. To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Secrets
 
@@ -61,4 +67,4 @@ CI uses GitHub Secrets. See `.env.example` for the variables.
 
 ## License
 
-To be chosen in F5 (AWP-9).
+[MIT](LICENSE). The AdventureWorks sample databases are Microsoft's and are not stored in this repo.

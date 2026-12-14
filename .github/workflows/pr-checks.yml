@@ -1,0 +1,25 @@
+name: pr-checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      # The title is passed through an env var, never interpolated into the script,
+      # so a crafted PR title can't inject shell commands.
+      - name: PR title is a Conventional Commit naming an AWP ticket
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|chore|docs|refactor|test|ci|build|perf|style|revert)(\([a-z0-9-]+\))?!?: .+ \(AWP-[0-9]+\)$'
+          if [[ ! "$TITLE" =~ $re ]]; then
+            echo "::error::PR title must look like 'feat(api): add products endpoint (AWP-16)'"
+            exit 1
+          fi
+          echo "PR title OK: $TITLE"
