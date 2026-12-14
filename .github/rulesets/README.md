@@ -13,5 +13,7 @@ gh api -X POST repos/$R/rulesets --input .github/rulesets/main-protection.json
 gh api -X PUT repos/$R/rulesets/<id> --input .github/rulesets/main-protection.json
 ```
 
+Required checks today: `pr-title` and `secret-scan` (both in `pr-checks.yml`).
+
 When a new CI job must gate merges (D4 `api.yml`, D5 `web.yml`), add its job name to
 `required_status_checks` with `"integration_id": 15368` (GitHub Actions) and apply the update.
