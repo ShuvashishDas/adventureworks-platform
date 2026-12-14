@@ -20,7 +20,8 @@ The API switches database provider with a single config value. Work is tracked i
 | [`.github/workflows/`](.github/workflows/) | CI/CD workflows, one per app | D4 (AWP-22), D5 (AWP-26) |
 | [`docs/adr/`](docs/adr/) | Architecture decision records | AWP-8, F9 (AWP-45) |
 | `compose.yaml` | Docker Compose for the whole stack (placeholder for now) | A2, A3, D2, D3 |
-| `.env.example` | Every environment variable compose and the apps need, with dummy values | F1 (AWP-10) |
+| `.env.example` | Every environment variable compose and the apps need, secrets left empty | F1 (AWP-10) |
+| [`docs/configuration.md`](docs/configuration.md) | Every setting, where it comes from, and how secrets are handled | F1 (AWP-10) |
 
 An Angular front end (`web-angular/`) comes after v1.
 
@@ -41,7 +42,7 @@ Why these versions: see [ADR-0002](docs/adr/0002-runtime-versions.md).
 ```bash
 git clone https://github.com/ShuvashishDas/adventureworks-platform.git
 cd adventureworks-platform
-cp .env.example .env    # then change the passwords
+cp .env.example .env    # then fill in the empty passwords (see docs/configuration.md)
 ```
 
 Running the databases, API and web app arrives with tickets A2, A3, B1 and C1.
@@ -63,7 +64,8 @@ read, fork and learn from it. To report a security problem, see [SECURITY.md](SE
 ## Secrets
 
 Nothing secret is committed. Local values live in `.env` (gitignored) and .NET user-secrets;
-CI uses GitHub Secrets. See `.env.example` for the variables.
+CI generates throwaway passwords per run. Every pull request is scanned for secrets with gitleaks.
+See [docs/configuration.md](docs/configuration.md) and [ADR-0004](docs/adr/0004-config-and-secrets.md).
 
 ## License
 
